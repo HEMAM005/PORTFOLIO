@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hemamalini Murugan | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* --- General Styles --- */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom, #e0f7fa, #ffffff);
+  color: #333;
+  scroll-behavior: smooth;
+}
+a { text-decoration: none; transition: all 0.3s ease; }
+a:hover { color: #004d40; }
+
+/* --- Floating Social Sidebar --- */
+.social-sidebar {
+  position: fixed;
+  top: 40%;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 100;
+}
+.social-sidebar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(45deg, #00796b, #00bcd4);
+  color: white;
+  border-radius: 50%;
+  font-weight: bold;
+  transition: transform 0.3s;
+}
+.social-sidebar a:hover { transform: scale(1.2); }
+
+/* --- Navigation --- */
+nav {
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  z-index: 100;
+}
+nav a.logo { font-weight: 700; font-size: 1.4rem; color: #00796b; }
+nav a.menu-link { margin-left: 1.5rem; color: #333; font-weight: 500; }
+nav a.menu-link:hover { color: #004d40; }
+
+/* --- Header Section --- */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 6rem 2rem 4rem 2rem;
+  position: relative;
+}
+header .profile-pic {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #00796b, #00bcd4);
+  padding: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1rem;
+  transition: transform 0.4s;
+}
+header .profile-pic img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+header .profile-pic:hover { transform: scale(1.1) rotate(5deg); }
+
+header h1 { font-size: 3rem; color: #004d40; margin-bottom: 0.5rem; animation: fadeInDown 1s ease forwards; opacity:0;}
+header p { font-size: 1.2rem; margin-bottom: 1.5rem; color: #00796b; animation: fadeInUp 1s ease forwards; opacity:0;}
+header .buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+/* Buttons */
+header .buttons a {
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(45deg, #00796b, #00bcd4);
+  transition: transform 0.3s ease, box-shadow 0.3s;
+}
+header .buttons a:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0,0,0,0.2); }
+
+/* Animations */
+@keyframes fadeInDown { to { opacity:1; transform: translateY(0);} from {opacity:0; transform: translateY(-20px);}}
+@keyframes fadeInUp { to { opacity:1; transform: translateY(0);} from {opacity:0; transform: translateY(20px);}}
+
+/* --- Section Titles --- */
+section { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; }
+section h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  color: #00796b;
+}
+section .underline {
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(to right, #00796b, #00bcd4);
+  margin: 0.5rem auto 2rem auto;
+  border-radius: 2px;
+}
+
+/* --- About Me --- */
+#about p { text-align: center; font-size: 1.1rem; line-height: 1.6; }
+
+/* --- Skills --- */
+.skills-container { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+.skill {
+  width: 220px;
+}
+.skill-name { font-weight: 600; margin-bottom: 0.3rem; color: #004d40; }
+.skill-bar {
+  width: 100%;
+  height: 12px;
+  background: #c8e6e6;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(45deg, #00796b, #00bcd4);
+  border-radius: 20px;
+  animation: fillSkill 2s forwards;
+}
+@keyframes fillSkill { to { width: var(--skill-width); } }
+
+/* --- Timeline --- */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, #00796b, #00bcd4);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+  padding-left: 2rem;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  background: #00796b;
+  border-radius: 50%;
+  border: 3px solid #00bcd4;
+}
+.timeline-item h4 { margin: 0; color: #004d40; }
+.timeline-item span { font-size: 0.9rem; color: #00796b; }
+.timeline-item p { margin: 0.3rem 0 0 0; }
+
+/* --- Projects --- */
+.projects-container { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 2rem; }
+.project-card {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 1rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.project-card::after {
+  content: '';
+  position: absolute;
+  top:0; left:0; width:100%; height:100%;
+  background: linear-gradient(45deg, rgba(0,188,212,0.1), rgba(0,121,107,0.1));
+  opacity:0;
+  transition: opacity 0.5s;
+}
+.project-card:hover::after { opacity:1; }
+.project-card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(0,0,0,0.1); }
+.project-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem; }
+.project-card h4 { margin: 0; color: #004d40; }
+.project-card p { font-size: 0.95rem; margin: 0.5rem 0; }
+
+/* --- Footer --- */
+footer { text-align: center; padding: 2rem; background: #e0f7fa; color: #004d40; font-size: 0.9rem; }
+
+/* --- Responsive --- */
+@media(max-width:768px){
+  header h1 { font-size: 2.2rem; }
+  header p { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Social Icons -->
+<div class="social-sidebar">
+  <a href="https://www.linkedin.com/in/hemamalini005" target="_blank">in</a>
+  <a href="https://github.com/HEMAM005" target="_blank">GH</a>
+  <a href="mailto:hemasanjeev007@gmail.com">@</a>
+  <a href="tel:+918778217229">📞</a>
+</div>
+
+<!-- Navigation -->
+<nav>
+  <a href="#home" class="logo">HM</a>
+  <div>
+    <a href="#about" class="menu-link">About</a>
+    <a href="#skills" class="menu-link">Skills</a>
+    <a href="#internship" class="menu-link">Internship</a>
+    <a href="#projects" class="menu-link">Projects</a>
+    <a href="#achievements" class="menu-link">Achievements</a>
+    <a href="#contact" class="menu-link">Contact</a>
+  </div>
+</nav>
+
+<!-- Header -->
+<header id="home">
+  <div class="profile-pic">
+    <img src="shared-image.jpg" alt="Hemamalini">
+  </div>
+  <h1>Hemamalini Murugan</h1>
+  <p>M.Tech CSE Student | QA / SDET & AI Enthusiast</p>
+  <div class="buttons">
+    <a href="https://www.linkedin.com/in/hemamalini005" target="_blank">LinkedIn</a>
+    <a href="https://github.com/HEMAM005" target="_blank">GitHub</a>
+    <a href="Hemamalini_Resume.pdf" download>Download Resume</a>
+    <a href="mailto:hemasanjeev007@gmail.com">Email</a>
+    <a href="tel:+918778217229">Phone</a>
+  </div>
+</header>
+
+<!-- About Me -->
+<section id="about">
+  <h2>About Me</h2>
+  <div class="underline"></div>
+  <p>I am a passionate M.Tech student in Computer Science with hands-on experience in AI/ML projects, full-stack development, and mobile applications. I enjoy building real-world solutions and improving team productivity through technology.</p>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="underline"></div>
+  <div class="skills-container">
+    <div class="skill">
+      <div class="skill-name">Python</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="--skill-width:95%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">JavaScript / React</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="--skill-width:90%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">Flutter / Dart</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="--skill-width:85%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">TensorFlow / ML</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="--skill-width:80%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">C Programming</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="--skill-width:80%"></div></div>
+    </div>
+    <div class="skill">
+      <div class="skill-name">Cypress / Automation</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="--skill-width:75%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Internship -->
+<section id="internship">
+  <h2>Internship</h2>
+  <div class="underline"></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <h4>Software Development Intern — Prodapt</h4>
+      <span>Aug 2025 – Present</span>
+      <p>Worked on AI-powered chatbot for testing team automation, Cypress test scripts, and Gen AI integration.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="underline"></div>
+  <div class="projects-container">
+    <div class="project-card">
+      <img src="projects/chatbot.png" alt="AI Chatbot">
+      <h4>AI Chatbot (Independent)</h4>
+      <p>Multilingual AI chatbot with speech recognition and context memory.</p>
+    </div>
+    <div class="project-card">
+      <img src="projects/prodapt_chatbot.png" alt="Prodapt Chatbot">
+      <h4>AI Chatbot for Prodapt</h4>
+      <p>Enhanced chatbot for testing team automation and workflow improvements.</p>
+    </div>
+    <div class="project-card">
+      <img src="projects/pneumonia.png" alt="Pneumonia Detection">
+      <h4>Pneumonia Detection</h4>
+      <p>CNN model to detect pneumonia from X-ray images using TensorFlow & OpenCV.</p>
+    </div>
+    <div class="project-card">
+      <img src="projects/crematorium.png" alt="Crematorium App">
+      <h4>Crematorium Service App</h4>
+      <p>Mobile app for booking crematorium services with notifications & secure login.</p>
+    </div>
+    <div class="project-card">
+      <img src="projects/algorithm.png" alt="Algorithm Recommender">
+      <h4>Algorithm Recommender Tool</h4>
+      <p>Recommends ML algorithms based on dataset type and performance comparison.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Achievements & Recognitions -->
+<section id="achievements">
+  <h2>Achievements & Recognitions</h2>
+  <div class="underline"></div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <h4>30-Day LeetCode JS Challenge</h4>
+    </div>
+    <div class="timeline-item">
+      <h4>Python for ML – Great Learning</h4>
+    </div>
+    <div class="timeline-item">
+      <h4>Student Representative for 4 Years</h4>
+    </div>
+    <div class="timeline-item">
+      <h4>Natural Club Executive Member</h4>
+    </div>
+    <div class="timeline-item">
+      <h4>Contribution to AI Automation Tools – Prodapt</h4>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <h2>Contact Me</h2>
+  <div class="underline"></div>
+  <div style="text-align:center;">
+    <a href="mailto:hemasanjeev007@gmail.com" style="color:#00796b;font-weight:600;">hemasanjeev007@gmail.com</a><br>
+    <a href="tel:+918778217229" style="color:#00796b;font-weight:600;">+91 8778217229</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  &copy; 2025 Hemamalini Murugan. Built with ♥.
+</footer>
+
+</body>
+</html>
